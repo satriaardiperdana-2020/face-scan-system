@@ -1,0 +1,105 @@
+openapi: 3.0.0
+info:
+  title: Face Scan System API
+  version: 1.0.0
+  description: API untuk sistem registrasi dan absensi wajah
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Development server
+
+paths:
+  /register:
+    post:
+      summary: Register pengguna baru dengan wajah
+      operationId: registerUser
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                face_image:
+                  type: string
+                  format: binary
+      responses:
+        '201':
+          description: User berhasil didaftarkan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Data tidak valid
+        '500':
+          description: Error internal server
+
+  /attendance:
+    post:
+      summary: Melakukan absensi dengan wajah
+      operationId: markAttendance
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                face_image:
+                  type: string
+                  format: binary
+                location:
+                  type: string
+      responses:
+        '200':
+          description: Absensi berhasil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Attendance'
+        '404':
+          description: Wajah tidak dikenali
+        '500':
+          description: Error internal server
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    Attendance:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        timestamp:
+          type: string
+          format: date-time
+        location:
+          type: string
+        confidence:
+          type: number
+          format: float
