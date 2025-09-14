@@ -14,4 +14,14 @@ How to running:
 Note: image recognition kurang sempurna
 
 
+test:
+curl --location 'http://localhost:8080/api/v1/register' \
+--form 'name="John Doe"' \
+--form 'email="johndoe@example.com"' \
+--form 'face_image=@"/home/satria/Pictures/satria.jpg"'
+
+curl --location 'http://localhost:8080/api/v1/attendance' \
+--form 'location="Office"' \
+--form 'face_image=@"/home/satria/Pictures/dua.jpeg"'
+
 
